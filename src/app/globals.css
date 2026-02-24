@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+/* KodNest Premium Build System - Design Tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color System - Maximum 4 colors */
+  --kn-background: #F7F6F3;
+  --kn-foreground: #111111;
+  --kn-accent: #8B0000;
+  --kn-muted: #6B6B6B;
+  
+  /* Semantic Colors */
+  --kn-success: #4A7C59;
+  --kn-warning: #B8860B;
+  --kn-border: #E5E4E1;
+  --kn-card: #FFFFFF;
+  
+  /* Spacing System - 8px base scale */
+  --kn-space-1: 8px;
+  --kn-space-2: 16px;
+  --kn-space-3: 24px;
+  --kn-space-4: 40px;
+  --kn-space-5: 64px;
+  
+  /* Typography */
+  --kn-font-serif: Georgia, "Times New Roman", serif;
+  --kn-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --kn-line-height: 1.7;
+  --kn-max-text-width: 720px;
+  
+  /* Transitions */
+  --kn-transition: 180ms ease-in-out;
+  
+  /* Border Radius */
+  --kn-radius: 6px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--kn-background);
+  --color-foreground: var(--kn-foreground);
+  --color-accent: var(--kn-accent);
+  --color-muted: var(--kn-muted);
+  --color-success: var(--kn-success);
+  --color-warning: var(--kn-warning);
+  --color-border: var(--kn-border);
+  --color-card: var(--kn-card);
+  --font-sans: var(--kn-font-sans);
+  --font-serif: var(--kn-font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--kn-background);
+  color: var(--kn-foreground);
+  font-family: var(--kn-font-sans);
+  line-height: var(--kn-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--kn-font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  max-width: var(--kn-max-text-width);
+}
+
+/* Focus States */
+*:focus-visible {
+  outline: 2px solid var(--kn-accent);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 0, 0, 0.15);
 }
