@@ -99,3 +99,160 @@ p {
 ::selection {
   background: rgba(139, 0, 0, 0.15);
 }
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 0.5in;
+    size: auto;
+    /* Hide browser default headers/footers (date, URL, page numbers) */
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide ALL UI elements - navigation, headers, buttons, etc */
+  /* NOTE: header is hidden, but .resume-header is explicitly shown */
+  nav,
+  body > header,
+  .app-header,
+  .print\:hidden,
+  button,
+  .fixed,
+  [class*="toast"],
+  [class*="Toast"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* EXPLICITLY SHOW resume content */
+  .resume-header,
+  .resume-header * {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Ensure white background on ALL elements */
+  *,
+  *::before,
+  *::after,
+  .bg-\[\#F7F6F3\],
+  .bg-white,
+  main,
+  div,
+  section,
+  article,
+  aside {
+    background: white !important;
+    background-color: white !important;
+  }
+
+  /* Remove ALL shadows and effects */
+  .shadow-sm,
+  .shadow,
+  .shadow-lg,
+  .shadow-md,
+  .shadow-xl {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Force ALL text to black */
+  *,
+  .text-\[\#111111\],
+  .text-\[\#6B6B6B\],
+  .text-black,
+  .text-black\/80,
+  .text-black\/70,
+  .text-black\/60,
+  .text-black\/50,
+  .text-black\/40,
+  h1, h2, h3, h4, h5, h6,
+  p, span, div, a, li {
+    color: black !important;
+  }
+
+  /* Ensure resume content is VISIBLE and BLOCK */
+  main,
+  main > div,
+  main > div > div,
+  main > div > div > div,
+  [class*="resume"],
+  [class*="Resume"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  /* Remove all padding/margin constraints in print */
+  main,
+  main > div,
+  main > div > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  /* Page break rules */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Avoid splitting entries */
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Ensure consistent spacing */
+  p, h1, h2, h3, h4 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Remove padding for print */
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+
+  /* Full width containers */
+  .max-w-3xl,
+  .max-w-6xl,
+  .max-w-4xl,
+  .max-w-xl,
+  .max-w-lg {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Hide empty state */
+  .text-center.py-20,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Ensure template content shows */
+  .font-serif,
+  .font-sans {
+    font-family: Georgia, "Times New Roman", serif !important;
+  }
+}

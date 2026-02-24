@@ -15,6 +15,8 @@ export interface BuildState {
   lovableLink: string;
   githubLink: string;
   deployLink: string;
+  checklistCompleted: Record<string, boolean>;
+  isShipped: boolean;
   
   // Actions
   setCurrentStep: (step: number) => void;
@@ -24,6 +26,8 @@ export interface BuildState {
   setLovableLink: (url: string) => void;
   setGithubLink: (url: string) => void;
   setDeployLink: (url: string) => void;
+  toggleChecklistItem: (id: string) => void;
+  setShipped: (shipped: boolean) => void;
   reset: () => void;
 }
 
@@ -46,6 +50,8 @@ export const useBuildStore = create<BuildState>()(
       lovableLink: "",
       githubLink: "",
       deployLink: "",
+      checklistCompleted: {},
+      isShipped: false,
 
       setCurrentStep: (step) => {
         if (get().canAccessStep(step)) {
@@ -83,15 +89,24 @@ export const useBuildStore = create<BuildState>()(
 
       canAccessStep: (step) => {
         const { steps } = get();
-        // Step 1 is always accessible
         if (step === 1) return true;
-        // Other steps require previous step to be completed
         return steps[step - 1]?.completed === true;
       },
 
       setLovableLink: (url) => set({ lovableLink: url }),
       setGithubLink: (url) => set({ githubLink: url }),
       setDeployLink: (url) => set({ deployLink: url }),
+
+      toggleChecklistItem: (id) => {
+        set((state) => ({
+          checklistCompleted: {
+            ...state.checklistCompleted,
+            [id]: !state.checklistCompleted[id],
+          },
+        }));
+      },
+
+      setShipped: (shipped) => set({ isShipped: shipped }),
 
       reset: () => {
         set({
@@ -100,6 +115,8 @@ export const useBuildStore = create<BuildState>()(
           lovableLink: "",
           githubLink: "",
           deployLink: "",
+          checklistCompleted: {},
+          isShipped: false,
         });
       },
     }),
